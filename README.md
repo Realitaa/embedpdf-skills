@@ -12,7 +12,7 @@
 | `embedpdf-svelte` | Svelte and SvelteKit | Planned |
 | `embedpdf-angular` | Angular | Planned |
 | `embedpdf-vanilla` | Plain HTML and JavaScript | Planned |
-| `embedpdf-engine` | The PDF engine without a UI, in the browser or Node | Planned |
+| [`embedpdf-engine`](skills/embedpdf-engine/SKILL.md) | The PDF engine without a UI, in Node or the browser | Available |
 
 Each framework skill covers both the viewer and the headless components, so an app needs only one.
 
