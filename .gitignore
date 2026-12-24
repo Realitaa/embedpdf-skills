@@ -1,0 +1,8 @@
+node_modules/
+.generated/
+tests/public/
+tests/out/
+.angular/
+dist/
+tests/v2/fixtures/*.pdf
+tests/angular/src/generated/

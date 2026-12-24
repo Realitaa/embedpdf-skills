@@ -1,0 +1,534 @@
+[
+ {
+  "annotation": {
+   "id": "note-0",
+   "pageIndex": 0,
+   "author": "Budi",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 9,
+   "rect": {
+    "origin": {
+     "x": 72,
+     "y": 300
+    },
+    "size": {
+     "width": 200,
+     "height": 28
+    }
+   },
+   "segmentRects": [
+    {
+     "origin": {
+      "x": 72,
+      "y": 300
+     },
+     "size": {
+      "width": 200,
+      "height": 12
+     }
+    },
+    {
+     "origin": {
+      "x": 72,
+      "y": 316
+     },
+     "size": {
+      "width": 90,
+      "height": 12
+     }
+    }
+   ],
+   "strokeColor": "#ffcd45",
+   "color": "#ffcd45",
+   "opacity": 0.9,
+   "contents": "mark 9"
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-1",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 10,
+   "rect": {
+    "origin": {
+     "x": 72,
+     "y": 320
+    },
+    "size": {
+     "width": 200,
+     "height": 28
+    }
+   },
+   "segmentRects": [
+    {
+     "origin": {
+      "x": 72,
+      "y": 320
+     },
+     "size": {
+      "width": 200,
+      "height": 12
+     }
+    },
+    {
+     "origin": {
+      "x": 72,
+      "y": 336
+     },
+     "size": {
+      "width": 90,
+      "height": 12
+     }
+    }
+   ],
+   "strokeColor": "#ffcd45",
+   "color": "#ffcd45",
+   "opacity": 0.9,
+   "contents": "mark 10"
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-2",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 11,
+   "rect": {
+    "origin": {
+     "x": 72,
+     "y": 340
+    },
+    "size": {
+     "width": 200,
+     "height": 28
+    }
+   },
+   "segmentRects": [
+    {
+     "origin": {
+      "x": 72,
+      "y": 340
+     },
+     "size": {
+      "width": 200,
+      "height": 12
+     }
+    },
+    {
+     "origin": {
+      "x": 72,
+      "y": 356
+     },
+     "size": {
+      "width": 90,
+      "height": 12
+     }
+    }
+   ],
+   "strokeColor": "#ffcd45",
+   "color": "#ffcd45",
+   "opacity": 0.9,
+   "contents": "mark 11"
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-3",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 12,
+   "rect": {
+    "origin": {
+     "x": 72,
+     "y": 360
+    },
+    "size": {
+     "width": 200,
+     "height": 28
+    }
+   },
+   "segmentRects": [
+    {
+     "origin": {
+      "x": 72,
+      "y": 360
+     },
+     "size": {
+      "width": 200,
+      "height": 12
+     }
+    },
+    {
+     "origin": {
+      "x": 72,
+      "y": 376
+     },
+     "size": {
+      "width": 90,
+      "height": 12
+     }
+    }
+   ],
+   "strokeColor": "#ffcd45",
+   "color": "#ffcd45",
+   "opacity": 0.9,
+   "contents": "mark 12"
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-4",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 15,
+   "rect": {
+    "origin": {
+     "x": 300,
+     "y": 300
+    },
+    "size": {
+     "width": 60,
+     "height": 40
+    }
+   },
+   "inkList": [
+    {
+     "points": [
+      {
+       "x": 305,
+       "y": 305
+      },
+      {
+       "x": 330,
+       "y": 330
+      },
+      {
+       "x": 355,
+       "y": 310
+      }
+     ]
+    },
+    {
+     "points": [
+      {
+       "x": 305,
+       "y": 335
+      },
+      {
+       "x": 350,
+       "y": 335
+      }
+     ]
+    }
+   ],
+   "strokeColor": "#aa0000",
+   "color": "#aa0000",
+   "opacity": 1,
+   "strokeWidth": 4
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-5",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 5,
+   "rect": {
+    "origin": {
+     "x": 400,
+     "y": 300
+    },
+    "size": {
+     "width": 80,
+     "height": 50
+    }
+   },
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 1,
+   "flags": [
+    "print"
+   ]
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-6",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 6,
+   "rect": {
+    "origin": {
+     "x": 400,
+     "y": 360
+    },
+    "size": {
+     "width": 80,
+     "height": 50
+    }
+   },
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 2,
+   "flags": [
+    "print"
+   ],
+   "strokeDashArray": [
+    6,
+    3
+   ]
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-7",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 3,
+   "rect": {
+    "origin": {
+     "x": 300,
+     "y": 420
+    },
+    "size": {
+     "width": 200,
+     "height": 50
+    }
+   },
+   "contents": "Free text é",
+   "fontFamily": 5,
+   "fontSize": 14,
+   "fontColor": "#333333",
+   "textAlign": 1,
+   "verticalAlign": 1,
+   "opacity": 1,
+   "color": "#ffffcc",
+   "backgroundColor": "#ffffcc"
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-8",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 4,
+   "rect": {
+    "origin": {
+     "x": 100,
+     "y": 480
+    },
+    "size": {
+     "width": 100,
+     "height": 40
+    }
+   },
+   "linePoints": {
+    "start": {
+     "x": 105,
+     "y": 485
+    },
+    "end": {
+     "x": 195,
+     "y": 515
+    }
+   },
+   "lineEndings": {
+    "start": 0,
+    "end": 4
+   },
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 1,
+   "flags": [
+    "print"
+   ]
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-9",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 8,
+   "rect": {
+    "origin": {
+     "x": 100,
+     "y": 530
+    },
+    "size": {
+     "width": 100,
+     "height": 40
+    }
+   },
+   "vertices": [
+    {
+     "x": 105,
+     "y": 535
+    },
+    {
+     "x": 150,
+     "y": 565
+    },
+    {
+     "x": 195,
+     "y": 535
+    }
+   ],
+   "lineEndings": {
+    "start": 0,
+    "end": 5
+   },
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 1,
+   "flags": [
+    "print"
+   ]
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-10",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 7,
+   "rect": {
+    "origin": {
+     "x": 220,
+     "y": 530
+    },
+    "size": {
+     "width": 100,
+     "height": 40
+    }
+   },
+   "vertices": [
+    {
+     "x": 225,
+     "y": 535
+    },
+    {
+     "x": 270,
+     "y": 565
+    },
+    {
+     "x": 315,
+     "y": 535
+    }
+   ],
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 1,
+   "flags": [
+    "print"
+   ]
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-11",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 1,
+   "rect": {
+    "origin": {
+     "x": 500,
+     "y": 100
+    },
+    "size": {
+     "width": 24,
+     "height": 24
+    }
+   },
+   "contents": "A comment",
+   "color": "#ffcd45",
+   "strokeColor": "#ffcd45",
+   "opacity": 1
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-12",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 1,
+   "rect": {
+    "origin": {
+     "x": 500,
+     "y": 100
+    },
+    "size": {
+     "width": 24,
+     "height": 24
+    }
+   },
+   "contents": "A reply",
+   "color": "#ffcd45",
+   "strokeColor": "#ffcd45",
+   "opacity": 1,
+   "inReplyToId": "note-11",
+   "replyType": 1
+  }
+ },
+ {
+  "annotation": {
+   "id": "note-13",
+   "pageIndex": 0,
+   "author": "Rina",
+   "created": "2026-03-04T05:06:07.000Z",
+   "type": 5,
+   "rect": {
+    "origin": {
+     "x": 396.7,
+     "y": 596.7
+    },
+    "size": {
+     "width": 86.6,
+     "height": 86.6
+    }
+   },
+   "unrotatedRect": {
+    "origin": {
+     "x": 400,
+     "y": 615
+    },
+    "size": {
+     "width": 80,
+     "height": 50
+    }
+   },
+   "rotation": 30,
+   "opacity": 0.8,
+   "strokeWidth": 3,
+   "strokeColor": "#112233",
+   "color": "#ddeeff",
+   "strokeStyle": 1,
+   "flags": [
+    "print"
+   ]
+  }
+ }
+]

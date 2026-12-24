@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "skipLibCheck": true, "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler", "jsx": "react-jsx", "noEmit": true, "types": ["vite/client"] },
+  "include": ["headless-vue", "headless-react", "viewer-vue", "make-data"]
+}
