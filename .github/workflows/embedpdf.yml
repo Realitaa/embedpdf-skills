@@ -1,0 +1,95 @@
+# Tests the skills against the newest EmbedPDF every week, and reports in one issue when there is news.
+name: EmbedPDF check
+
+on:
+  schedule:
+    - cron: '23 1 * * 1' # Monday 08:23 in Jakarta
+  workflow_dispatch:
+    inputs:
+      version:
+        description: EmbedPDF version to run every test on. Empty is like the weekly run.
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency: embedpdf-check
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Compare versions
+        id: version
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          pinned=$(node -p "require('./package.json').devDependencies['@embedpdf/engine']")
+          latest=$(npm view @embedpdf/engine version)
+          echo "Skills: $pinned, newest: $latest, asked for: ${INPUT:-nothing}"
+          if [ -n "$INPUT" ]; then version=$INPUT; elif [ "$latest" != "$pinned" ]; then version=$latest; else version=; fi
+          printf '%s' "$version" | grep -qE '^([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)?$' || { echo "Not a version: $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # No new version: only the docs can have changed.
+      - name: Check the docs links
+        if: steps.version.outputs.version == ''
+        run: node check.mjs --links || true
+
+      - uses: actions/setup-python@v7
+        if: steps.version.outputs.version != ''
+        with:
+          python-version: '3.13'
+      - name: Set up the tests
+        if: steps.version.outputs.version != ''
+        run: |
+          pip install 'pypdf[crypto]'
+          npm install -g playwright@1.63.0
+          playwright install --with-deps chromium
+          ./setup.sh
+      - name: Run every test
+        if: steps.version.outputs.version != ''
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          export NODE_PATH=$(npm root -g)
+          node check.mjs "$VERSION" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results
+          path: |
+            tests/out/check.json
+            tests/out/*.png
+          if-no-files-found: error
+
+  # Apart from the tests, so that code from npm never runs with permission to write issues.
+  report:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: results
+          path: tests/out
+      - run: node report.mjs
+        working-directory: tests
+        env:
+          GH_TOKEN: ${{ github.token }}

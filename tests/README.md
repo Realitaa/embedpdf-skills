@@ -12,6 +12,9 @@ Needs Node 22.18 or later, Python with `pypdf`, and Playwright with Chromium
 node extract.mjs      # after every change to a skill
 ```
 
+`node check.mjs` runs all of it, and `node check.mjs 3.11.0` runs it against another version. That second
+form changes `package.json` and the lockfiles.
+
 | What | How |
 | :-- | :-- |
 | Types | `npx vue-tsc -p .` and `npx svelte-check --tsconfig ./tsconfig.json`; each complains about the other's files only |
@@ -25,5 +28,12 @@ node extract.mjs      # after every change to a skill
 - `v2/`: three working apps on EmbedPDF v2. `migrated/`: the same apps after following the skill. Both
   must pass the same scenarios.
 - Screenshots go to `out/`.
+
+## Weekly check
+
+[`embedpdf.yml`](../.github/workflows/embedpdf.yml) runs every Monday, and by hand from the Actions tab.
+When npm has a newer EmbedPDF than `package.json` here, it runs `check.mjs` on it; otherwise it checks only the docs
+links. `report.mjs` puts the result in one issue labelled `embedpdf-check`, and says nothing when nothing
+changed. It never edits a skill: read the issue, fix what failed, then raise the version by hand.
 
 How the skills did when an AI agent used them: [results.md](results.md).

@@ -19,7 +19,7 @@ const pages = {
 };
 const angular = 'http://localhost:5198/?'; // `npm run build` and `npm start` in angular/
 const all = readdirSync('hosts').map((file) => file.replace(/\.\w+$/, '')).filter((name) => /-(persistence|headless|facts|skill|preview)$/.test(name)).concat(Object.keys(pages), 'angular-headless', 'angular-persistence', 'angular-skill');
-const hosts = process.argv.length > 2 ? process.argv.slice(2) : all;
+const hosts = (process.argv.length > 2 ? process.argv.slice(2) : all).filter((host) => !process.env.SKIP || !host.startsWith(process.env.SKIP));
 const browser = await chromium.launch();
 let failed = 0;
 
@@ -267,7 +267,9 @@ const reader = {
     for (let i = 0; i < 2; i++) {
       await page.reload();
       await page.getByRole('button', { name: 'Pen' }).waitFor();
-      await page.waitForTimeout(2000);
+      // The count is 0 until the notes are in, which takes a while on a busy machine.
+      await page.waitForFunction(() => !/^0 /.test(document.querySelector('p[role=status]')?.textContent.trim() ?? '0 ')).catch(() => {});
+      await page.waitForTimeout(1000);
       seen.push(await status(page));
     }
     await page.screenshot({ path: `out/v2-notes-${page.url().includes('migrated') ? 'v3' : 'v2'}.png` });
@@ -293,7 +295,8 @@ const suites = {
 
 for (const host of hosts) {
   const scenarios = Object.entries(/^(v2|migrated)-/.test(host) ? (host.endsWith('viewer-vue') ? suites.viewer : suites.reader) : suites[host.split('-').at(-1)]);
-  await Promise.all(scenarios.map(([name, scenario]) => run(host, name, scenario)));
+  if (process.env.SERIAL) for (const [name, scenario] of scenarios) await run(host, name, scenario);
+  else await Promise.all(scenarios.map(([name, scenario]) => run(host, name, scenario)));
 }
 await browser.close();
 process.exit(failed ? 1 : 0);
