@@ -11,7 +11,7 @@
 | [`embedpdf-react`](skills/embedpdf-react/SKILL.md) | React and Next.js | Available |
 | `embedpdf-svelte` | Svelte and SvelteKit | Planned |
 | `embedpdf-angular` | Angular | Planned |
-| `embedpdf-vanilla` | Plain HTML and JavaScript | Planned |
+| [`embedpdf-vanilla`](skills/embedpdf-vanilla/SKILL.md) | Plain HTML and JavaScript, or any stack without its own package | Available |
 | [`embedpdf-engine`](skills/embedpdf-engine/SKILL.md) | The PDF engine without a UI, in Node or the browser | Available |
 | [`embedpdf-migrate`](skills/embedpdf-migrate/SKILL.md) | Moving a project from v2 to v3, stored annotations included | Available |
 
