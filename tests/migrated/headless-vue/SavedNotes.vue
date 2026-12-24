@@ -28,8 +28,8 @@ onMounted(async () => {
   if (saved) await annotation.import(await AnnotationTransfer.parse(saved), { history: false });
   else if (old) {
     const { bundle, skipped } = bundleFromV2(JSON.parse(old), documents.listPages(id));
-    await annotation.import(bundle, { history: false });
-    if (skipped.length) console.warn('Not moved from v2:', skipped);
+    const { dropped } = await annotation.import(bundle, { history: false });
+    if (skipped.length || dropped.length) console.warn('Not moved from v2:', skipped, dropped);
     save();
   }
   count.value = mine().length;

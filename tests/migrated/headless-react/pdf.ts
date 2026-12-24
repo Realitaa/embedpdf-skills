@@ -12,13 +12,19 @@ export const engine = localEngine();
 export const ThumbsToken = createCapabilityToken<StageCapability>('stage-thumbs');
 
 export const plugins = [
-  stagePlugin({ zoom: { mode: 'fit-width' } }),
+  stagePlugin({ zoom: { mode: 'fit-width' }, padding: 16, gap: 10 }), // v2's spacing
   stagePlugin({ id: 'stage-thumbs', token: ThumbsToken, interaction: false, zoomGestures: false, zoom: { pageWidth: 120 } }),
   renderPlugin(),
   interactionPlugin(),
   selectionPlugin(),
   historyPlugin(),
-  annotationPlugin(),
+  // v2's colors, so new notes match the old ones
+  annotationPlugin({
+    tools: [
+      { id: 'highlight', defaults: { color: '#ffcd45' } },
+      { id: 'ink', defaults: { color: '#e44234', strokeWidth: 6 } },
+    ],
+  }),
   searchPlugin(),
 ];
 
