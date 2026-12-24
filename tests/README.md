@@ -25,3 +25,5 @@ node extract.mjs      # after every change to a skill
 - `v2/`: three working apps on EmbedPDF v2. `migrated/`: the same apps after following the skill. Both
   must pass the same scenarios.
 - Screenshots go to `out/`.
+
+How the skills did when an AI agent used them: [results.md](results.md).
