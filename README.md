@@ -8,7 +8,7 @@
 | Skill | For | Status |
 | :-- | :-- | :-- |
 | [`embedpdf-vue`](skills/embedpdf-vue/SKILL.md) | Vue 3 and Nuxt: ready-made viewer, headless components, saving annotations | Available |
-| `embedpdf-react` | React and Next.js | Planned |
+| [`embedpdf-react`](skills/embedpdf-react/SKILL.md) | React and Next.js | Available |
 | `embedpdf-svelte` | Svelte and SvelteKit | Planned |
 | `embedpdf-angular` | Angular | Planned |
 | `embedpdf-vanilla` | Plain HTML and JavaScript | Planned |
