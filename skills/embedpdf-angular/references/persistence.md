@@ -187,6 +187,8 @@ export class ReportViewer {
   `instance-closed`. Wait for `session.flush()` before you navigate.
 - A reload within milliseconds of a change can still lose it: the `beforeunload` question is all you
   can do there.
+- `[kernel] PluginError: a state update after the instance closed` in the console, when you switch right
+  after a change, is harmless: the change is already in the stored PDF *(tested)*.
 - `download()` clears the viewer's own unsaved flag even when your upload then fails, which is why
   the session keeps its own `dirty`.
 - To start a report over, delete its stored copy. The original at `url` never changes.

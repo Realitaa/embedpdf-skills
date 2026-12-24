@@ -1,0 +1,20 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Frameworks",
+      "description": "Show, review and annotate PDFs in your app: the ready-made viewer, headless components, and saving people's work.",
+      "skills": ["embedpdf-react", "embedpdf-vue", "embedpdf-svelte", "embedpdf-angular", "embedpdf-vanilla"]
+    },
+    {
+      "title": "Engine",
+      "description": "Work on PDF files from code, without a UI, in Node or the browser.",
+      "skills": ["embedpdf-engine"]
+    },
+    {
+      "title": "Migration",
+      "description": "Move a project from EmbedPDF v2 to v3.",
+      "skills": ["embedpdf-migrate"]
+    }
+  ]
+}

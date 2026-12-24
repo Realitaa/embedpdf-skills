@@ -79,8 +79,24 @@ const removeInk = (page) => page.evaluate(async () => {
   await annotation.delete(annotation.list().find((a) => a.subtype === 'ink').ref);
 });
 const same = (actual, expected) => JSON.stringify(actual) === JSON.stringify(expected) || { actual, expected };
+/** r1 is open and the app says "saved", for a second and a half without a break. */
+const settled = async (page) => {
+  let calm = 0;
+  for (let i = 0; i < 60 && calm < 6; i++) {
+    await page.waitForTimeout(250);
+    const quiet = await page.evaluate(() => {
+      try {
+        const saved = document.querySelector('[role=status]').textContent.trim() === 'saved';
+        return saved && window.V.documents.getCount() === 1 && window.V.documents.get('r1').status === 'ready' && window.V.get('annotation').list().length > 0;
+      } catch {
+        return false; // between two documents
+      }
+    });
+    calm = quiet ? calm + 1 : 0;
+  }
+};
 const reopen = async (page) => {
-  await page.waitForTimeout(1200);
+  await settled(page);
   await page.reload();
   await opened(page);
 };
@@ -121,8 +137,7 @@ const persistence = {
     await opened(page);
     await draw(page);
     for (const index of [1, 0, 1, 0]) await page.evaluate((index) => window.show(index), index);
-    await page.waitForTimeout(2500);
-    await opened(page);
+    await settled(page); // four switches, each with a save
     return same([await count(page), await page.evaluate(() => window.V.documents.getCount())], [6, 1]);
   },
 };

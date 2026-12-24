@@ -14,8 +14,8 @@ node extract.mjs      # after every change to a skill
 
 | What | How |
 | :-- | :-- |
-| Types | `npx vue-tsc -p .` and `npx svelte-check` |
-| Recipes in the browser | `npx vite`, and in `angular/`: `npm run build && npm start`; then `node browser.mjs`, or `node browser.mjs vue-persistence react-headless` |
+| Types | `npx vue-tsc -p .` and `npx svelte-check --tsconfig ./tsconfig.json`; each complains about the other's files only |
+| Recipes in the browser | `npx vite`, and in `angular/`: `npm run build && npm start`; then `node browser.mjs`, or `node browser.mjs vue-persistence react-headless` Two or three hosts at a time: more overload the machine and time out |
 | Migrated apps | also `npx vite` in `v2/`; then `node browser.mjs v2-headless-vue migrated-headless-vue` |
 | Engine in Node | `node engine-node.mjs` |
 | Names, code and converter of `embedpdf-migrate` | in `v2/`, with its `npx vite` running: `node make-data.mjs`; then `node migrate.mjs` |
