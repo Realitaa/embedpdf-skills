@@ -262,7 +262,12 @@ const reader = {
   'notes a v2 app stored': async (page) => {
     if (!page.url().includes('headless-vue')) return true;
     await page.getByRole('button', { name: 'Pen' }).waitFor();
-    await page.evaluate((notes) => localStorage.setItem('notes:report', notes), v2Notes);
+    // As for a real user, v2's data is there before v3 first runs: once v3 has saved, it reads only its own.
+    const app = page.url();
+    await page.route('**/seed', (route) => route.fulfill({ contentType: 'text/html', body: 'seed' }));
+    await page.goto(new URL('/seed', app).href);
+    await page.evaluate((notes) => (localStorage.clear(), localStorage.setItem('notes:report', notes)), v2Notes);
+    await page.goto(app);
     const seen = [];
     for (let i = 0; i < 2; i++) {
       await page.reload();
