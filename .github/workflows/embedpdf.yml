@@ -39,7 +39,7 @@ jobs:
           latest=$(npm view @embedpdf/engine version)
           echo "Skills: $pinned, newest: $latest, asked for: ${INPUT:-nothing}"
           if [ -n "$INPUT" ]; then version=$INPUT; elif [ "$latest" != "$pinned" ]; then version=$latest; else version=; fi
-          printf '%s' "$version" | grep -qE '^([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)?$' || { echo "Not a version: $version"; exit 1; }
+          [[ -z "$version" || "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Not a version: $version"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       # No new version: only the docs can have changed.
