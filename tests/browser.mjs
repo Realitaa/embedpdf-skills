@@ -47,8 +47,8 @@ async function run(host, name, scenario) {
     result = error.message.split('\n')[0];
   }
   if (result !== true || noise.length) await page.screenshot({ path: `out/${host}-${name.replace(/\W+/g, '-')}.png` });
-  // The viewer logs this when a document closes while it loads; no data is involved.
-  const errors = noise.filter((line) => !/a state update after the instance closed|onBeforeUnmount is called when there is no active/.test(line));
+  // Vue warns about this when a document closes while it loads; no data is involved.
+  const errors = noise.filter((line) => !/onBeforeUnmount is called when there is no active/.test(line));
   const ok = result === true && errors.length === 0;
   if (!ok) failed++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${host}: ${name}${result === true ? '' : ' -> ' + JSON.stringify(result)}${errors.length ? ' | ' + [...new Set(errors)].join(' | ') : ''}`);
@@ -118,6 +118,20 @@ const persistence = {
     await page.evaluate(() => window.show(0));
     await opened(page);
     return same([other, await count(page)], [0, 6]);
+  },
+  'switching with the pen active keeps the stroke and logs nothing': async (page, noise) => {
+    await opened(page);
+    await page.evaluate(() => window.V.get('interaction').activateTool('ink'));
+    await page.mouse.move(500, 300);
+    await page.mouse.down();
+    await page.mouse.move(600, 380, { steps: 4 });
+    await page.mouse.up();
+    await page.evaluate(() => window.show(1));
+    await opened(page, 'r2');
+    const closed = noise.filter((line) => line.includes('after the instance closed')).length;
+    await page.evaluate(() => window.show(0));
+    await opened(page);
+    return same([closed, await count(page)], [0, 6]);
   },
   'deleting an annotation of the PDF stays': async (page) => {
     await opened(page);

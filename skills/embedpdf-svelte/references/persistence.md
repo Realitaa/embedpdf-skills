@@ -82,6 +82,8 @@ export function createSession(viewer: Viewer, onState: (state: SaveState) => voi
   async function openNow(report: Report) {
     if (current?.id === report.id) return;
     if (current) {
+      // A pen still active when its document closes logs an error, so put it down first.
+      viewer.forDocument(current.id).get('interaction').activateDefaultTool();
       await save(current); // always, even with no known change: events come after the engine is done
       current.stops.forEach((stop) => stop());
       await viewer.documents.close(current.id);
@@ -174,8 +176,9 @@ export function createSession(viewer: Viewer, onState: (state: SaveState) => voi
   `instance-closed`. Wait for `session.flush()` before you navigate.
 - A reload within milliseconds of a change can still lose it: the `beforeunload` question is all you
   can do there.
-- `[kernel] PluginError: a state update after the instance closed` in the console, when you switch right
-  after a change, is harmless: the change is already in the stored PDF *(tested)*.
+- `[kernel] PluginError: a state update after the instance closed` in the console means the pen was still
+  active when its document closed. No annotation is lost, and `activateDefaultTool()` before closing
+  avoids it *(tested)*.
 - `download()` clears the viewer's own unsaved flag even when your upload then fails, which is why
   the session keeps its own `dirty`.
 - To start a report over, delete its stored copy. The original at `url` never changes.
